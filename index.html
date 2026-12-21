@@ -1,3 +1,5 @@
+<!-- You opened the source. Fair enough, I would too.
+     If something looks broken or insecure, tell me: jnyrrq@jnyrrqfunumnq.zr (ROT13) -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,34 +9,52 @@
   <meta name="description" content="Waleed Shahzad — Information Engineering student at TUM Campus Heilbronn, interested in where AI and cyber security meet." />
   <style>
     :root {
-      --bg: #f6f8fb;
-      --ink: #0f172a;
-      --muted: #475569;
-      --rule: #d8dee9;
-      --accent: #3730a3;
-      --accent-hover: #312e81;
-      --accent-soft: #eef2ff;
+      --paper: #f5f6f2;
+      --surface: #ecefe9;
+      --ink: #14171a;
+      --muted: #505863;
+      --rule: #d4d8cf;
+      --accent: #1d3b66;
+      --accent-hover: #132847;
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
       --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       --mono: "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #13161a;
+        --surface: #1b2026;
+        --ink: #e7eaee;
+        --muted: #98a2b0;
+        --rule: #2b323b;
+        --accent: #8ab4f8;
+        --accent-hover: #b3d0ff;
+      }
+    }
+
     * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html {
+      background-color: var(--paper);
+    }
 
     body {
       margin: 0;
-      background-color: var(--bg);
+      background-color: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 16.5px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: var(--accent);
       text-decoration: underline;
-      text-decoration-thickness: 1.5px;
+      text-decoration-thickness: 1.25px;
       text-underline-offset: 3px;
       transition: color 0.15s ease;
     }
@@ -44,134 +64,285 @@
     }
 
     :focus-visible {
-      outline: 2.5px solid var(--accent);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
-      border-radius: 2px;
     }
 
-    main {
-      max-width: 640px;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      background: var(--accent);
+      color: var(--paper);
+      padding: 0.35rem 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      z-index: 10;
+    }
+
+    .page {
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 4.5rem 1.5rem 4rem;
+      padding: 2rem 2rem 3.5rem;
     }
 
-    header {
-      padding-bottom: 2.25rem;
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+      padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--rule);
     }
 
-    h1 {
-      margin: 0 0 0.85rem;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 5vw, 2.55rem);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+    .meta-line {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem 1.15rem;
-      margin: 0 0 2rem;
+      align-items: baseline;
+      gap: 0.45rem 1.25rem;
       font-size: 0.94rem;
     }
 
     .links > a {
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .email-wrap {
       display: inline-flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
+      align-items: baseline;
+      gap: 0.5rem;
     }
 
     .email-code {
       font-family: var(--mono);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .email-wrap a {
       font-family: var(--mono);
-      font-size: 0.86rem;
-      font-weight: 500;
-    }
-
-    .decode-btn {
-      font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      padding: 0.16rem 0.5rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .decode-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
+    .inline-btn {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 0.1rem 0.45rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .inline-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    /* Hero: large name + 12-col row (Intro 7 cols | Now 5 cols) */
+    .hero {
+      padding-top: 2.5rem;
+    }
+
+    h1 {
+      margin: 0 0 2.25rem;
+      font-family: var(--serif);
+      font-size: clamp(2.75rem, 5.8vw, 5rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.25rem 3rem;
+      align-items: start;
+    }
+
+    .intro {
+      grid-column: 1 / span 7;
+      font-size: 1.375rem;
+      line-height: 1.56;
     }
 
     .intro p {
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
+      text-wrap: pretty;
     }
 
     .intro p:last-child {
       margin-bottom: 0;
     }
 
-    section {
-      padding: 2.25rem 0;
+    /* "Now": ruled notebook leaf with blue vertical rule on its left edge */
+    .now-notebook {
+      grid-column: 8 / span 5;
+      border-left: 3px solid var(--accent);
+      padding: 0.1rem 0 0.15rem 1.4rem;
+    }
+
+    .now-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .now-header h2 {
+      margin: 0;
+    }
+
+    .now-updated {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .now-rows {
+      margin: 0;
+      padding: 0;
+    }
+
+    .now-row {
+      display: grid;
+      grid-template-columns: 4.1rem 1fr;
+      gap: 0 1rem;
+      align-items: baseline;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .now-row:last-child {
       border-bottom: 1px solid var(--rule);
     }
 
-    h2 {
-      margin: 0 0 1.1rem;
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
+    .now-row dt {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .now-row dd {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
       color: var(--ink);
     }
 
+    /* Major sections: generous but never >110px gap */
+    .section {
+      margin-top: 4.25rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* Things I built: 7-col screenshot | 5-col description aligned to top */
+    .built-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.75rem 3rem;
+      align-items: start;
+    }
+
+    .project-figure {
+      grid-column: 1 / span 7;
+      margin: 0;
+    }
+
+    .project-shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rule);
+    }
+
+    .project-info {
+      grid-column: 8 / span 5;
+    }
+
     .project-name {
-      margin: 0 0 0.45rem;
-      font-size: 1.05rem;
-      font-weight: 600;
+      margin: 0 0 0.7rem;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.2;
     }
 
     .project-desc {
       margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.65;
       color: var(--ink);
+      text-wrap: pretty;
     }
 
+    /* So far: horizontal full-width timeline on >= 1000px */
     .timeline {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 0.8rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0 1.5rem;
     }
 
     .timeline li {
       display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 0.25rem 1.25rem;
-      align-items: baseline;
+      grid-template-rows: 26px 22px 1fr;
+      align-items: start;
     }
 
     .year {
       font-family: var(--mono);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
+      padding-bottom: 0.55rem;
+      white-space: nowrap;
     }
 
     .timeline li.next-item .year {
@@ -179,20 +350,317 @@
       font-weight: 600;
     }
 
+    .dot-rail {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .dot-rail::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: -1.5rem;
+      top: 50%;
+      height: 1px;
+      background-color: var(--rule);
+    }
+
+    .timeline li:first-child .dot-rail::before {
+      left: 4px;
+    }
+
+    .timeline li:last-child .dot-rail::before {
+      right: 0;
+    }
+
+    .dot {
+      position: relative;
+      z-index: 1;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--ink);
+    }
+
+    .timeline li.next-item .dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--paper);
+      border: 2px solid var(--accent);
+    }
+
+    .milestone {
+      padding-top: 0.65rem;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Footer */
     footer {
-      padding-top: 2rem;
+      margin-top: 4.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
       font-size: 0.88rem;
       color: var(--muted);
     }
 
-    @media (max-width: 520px) {
-      main {
-        padding: 2.75rem 1.25rem 3rem;
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem 0;
+    }
+
+    .footer-group {
+      white-space: nowrap;
+    }
+
+    .footer-sep {
+      margin: 0 0.55rem;
+    }
+
+    .footer-link {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    .inspect-btn {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .inspect-btn:hover {
+      color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1.05rem;
+      border-left: 2px solid var(--rule);
+      background-color: var(--surface);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 680px;
+    }
+
+    .inspect-grid {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 1.5rem;
+    }
+
+    .inspect-item dt {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .inspect-item dd {
+      margin: 0.15rem 0 0;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    /* 600px to 999px: same order, two columns only where comfortable */
+    @media (max-width: 999px) {
+      .page {
+        padding: 1.75rem 1.5rem 3rem;
+      }
+
+      h1 {
+        font-size: clamp(2.75rem, 7vw, 4rem);
+        margin: 2rem 0 1.75rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .intro {
+        grid-column: auto;
+        font-size: 1.2rem;
+        max-width: 60ch;
+      }
+
+      .now-notebook {
+        grid-column: auto;
+        max-width: 600px;
+      }
+
+      .built-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1.5rem 2rem;
+      }
+
+      .project-figure {
+        grid-column: 1 / span 7;
+      }
+
+      .project-info {
+        grid-column: 8 / span 5;
+      }
+
+      /* Vertical timeline below 1000px so 5 entries never cramp */
+      .timeline {
+        display: block;
+        position: relative;
       }
 
       .timeline li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 18px 110px 1fr;
+        grid-template-rows: auto;
+        gap: 0 0.85rem;
+        align-items: baseline;
+        padding-bottom: 1.15rem;
+      }
+
+      .timeline li:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 10px;
+        bottom: -10px;
+        width: 1px;
+        background-color: var(--rule);
+      }
+
+      .timeline li:last-child::before {
+        display: none;
+      }
+
+      .dot-rail {
+        grid-column: 1;
+        grid-row: 1;
+        height: 20px;
+        align-self: start;
+      }
+
+      .dot-rail::before {
+        display: none;
+      }
+
+      .year {
+        grid-column: 2;
+        grid-row: 1;
+        padding-bottom: 0;
+      }
+
+      .milestone {
+        grid-column: 3;
+        grid-row: 1;
+        padding-top: 0;
+      }
+    }
+
+    /* Below 600px: one column, name ~44px, Now straight after intro, vertical timeline */
+    @media (max-width: 599px) {
+      .page {
+        padding: 1.25rem 1.15rem 2.5rem;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding-bottom: 1rem;
+      }
+
+      .hero {
+        padding-top: 1.75rem;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+        margin: 0 0 1.4rem;
+      }
+
+      .intro {
+        font-size: 1.08rem;
+        line-height: 1.62;
+      }
+
+      .now-notebook {
+        padding-left: 1rem;
+      }
+
+      .now-row {
+        grid-template-columns: 3.6rem 1fr;
+        gap: 0 0.75rem;
+      }
+
+      .section {
+        margin-top: 3rem;
+        padding-top: 1.75rem;
+      }
+
+      .built-grid {
         grid-template-columns: 1fr;
-        gap: 0.05rem;
+        gap: 1.25rem;
+      }
+
+      .project-figure,
+      .project-info {
+        grid-column: auto;
+      }
+
+      .timeline li {
+        grid-template-columns: 18px 1fr;
+        gap: 0.12rem 0.75rem;
+        padding-bottom: 1.1rem;
+      }
+
+      .dot-rail {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .year {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .milestone {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      footer {
+        margin-top: 3rem;
+      }
+
+      .inspect-grid {
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
       }
     }
 
@@ -205,90 +673,407 @@
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Waleed Shahzad</h1>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div id="srStatus" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="page">
+    <div class="topbar">
+      <p class="meta-line" id="localTime">Heilbronn, DE</p>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/spaklez" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/muhammad-waleed-shahzad-783446317" target="_blank" rel="noopener">LinkedIn</a>
         <span class="email-wrap">
-          <span id="emailSlot" class="email-code" aria-live="polite">jnyrrq@jnyrrqfunumnq.zr</span>
-          <button type="button" id="decodeBtn" class="decode-btn" aria-label="Decode ROT13 email address">decode</button>
+          <span id="emailSlot" class="email-code">jnyrrq@jnyrrqfunumnq.zr</span>
+          <button type="button" id="decodeBtn" class="inline-btn" aria-label="Decode ROT13 email address">decode</button>
         </span>
       </nav>
-      <div class="intro">
-        <p>Hi, I'm Waleed. I study Information Engineering at TUM Campus Heilbronn, and I'm most interested in where AI and cyber security meet.</p>
-        <p>Right now I'm improving TextStudio with Taha, building an onboarding startup in TUM Venture Labs' Student Tech Track, and preparing for CompTIA Security+.</p>
+    </div>
+
+    <main id="content">
+      <header class="hero">
+        <h1>Waleed Shahzad</h1>
+        <div class="hero-grid">
+          <div class="intro">
+            <p>Hi, I'm Waleed. I study Information Engineering at TUM Campus Heilbronn, and I'm most interested in where AI and cyber security meet.</p>
+            <p>Away from the laptop I <a href="https://www.komoot.com/user/5682328358487" target="_blank" rel="noopener">hike a lot</a>, cook, and usually have <a href="https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n" target="_blank" rel="noopener">music</a> on. My last logged hike was the Feldbergsteig: 13&nbsp;km, 510&nbsp;m&nbsp;up.</p>
+          </div>
+
+          <aside class="now-notebook" aria-labelledby="now-heading">
+            <div class="now-header">
+              <h2 id="now-heading">Now</h2>
+              <span class="now-updated">updated Dec 2026</span>
+            </div>
+            <dl class="now-rows">
+              <div class="now-row">
+                <dt>uni</dt>
+                <dd>Exams in February</dd>
+              </div>
+              <div class="now-row">
+                <dt>build</dt>
+                <dd>Improving TextStudio with Taha</dd>
+              </div>
+              <div class="now-row">
+                <dt>talk</dt>
+                <dd>Customer interviews for our onboarding startup in TUM Venture Labs' Student Tech Track</dd>
+              </div>
+              <div class="now-row">
+                <dt>study</dt>
+                <dd>CompTIA Security+, target May 2027</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="built-heading">
+        <h2 id="built-heading">Things I built</h2>
+        <div class="built-grid">
+          <figure class="project-figure">
+            <img class="project-shot" src="textstudio.png" alt="Landing page of TextStudio showing a checked German course description example" width="1200" height="600" />
+          </figure>
+          <div class="project-info">
+            <h3 class="project-name"><a href="https://textstudio.dev" target="_blank" rel="noopener">TextStudio</a></h3>
+            <p class="project-desc">An AI tool for vhs baar that turns instructors' rough notes into checked German course descriptions. Taha and I built it at the aim KI-Hackathon Heilbronn in November 2026, where we were one of three winning teams.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="so-far-heading">
+        <h2 id="so-far-heading">So far</h2>
+        <ol class="timeline">
+          <li>
+            <span class="year">2022 to 2024</span>
+            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
+            <span class="milestone">Cambridge A-Levels, Riyadh</span>
+          </li>
+          <li>
+            <span class="year">2025</span>
+            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
+            <span class="milestone">B.Sc. Information Engineering, TUM Campus Heilbronn</span>
+          </li>
+          <li>
+            <span class="year">2026</span>
+            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
+            <span class="milestone">Student Tech Track, Batch 4, TUM Venture Labs</span>
+          </li>
+          <li>
+            <span class="year">2026</span>
+            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
+            <span class="milestone">Volunteer, TEDxHeilbronn</span>
+          </li>
+          <li class="next-item">
+            <span class="year">Next</span>
+            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
+            <span class="milestone">CompTIA Security+ (target May 2027)</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row">
+        <span class="footer-group">© 2026 Waleed Shahzad<span class="footer-sep" aria-hidden="true">·</span></span>
+        <span class="footer-group"><button type="button" id="colophonBtn" class="footer-link" aria-expanded="false" aria-controls="colophonPanel">colophon</button><span class="footer-sep" aria-hidden="true">·</span></span>
+        <span class="footer-group"><a class="footer-link" href="cv.txt">plain text</a><span class="footer-sep" aria-hidden="true">·</span></span>
+        <span class="footer-group"><button type="button" id="inspectBtn" class="inspect-btn" aria-expanded="false" aria-controls="inspectPanel">[inspect]</button><span class="footer-sep" aria-hidden="true">·</span></span>
+        <span class="footer-group"><button type="button" id="encryptBtn" class="footer-link" aria-pressed="false">encrypt this page</button></span>
       </div>
-    </header>
 
-    <section aria-labelledby="built-heading">
-      <h2 id="built-heading">Things I built</h2>
-      <p class="project-name"><a href="https://textstudio.dev" target="_blank" rel="noopener">TextStudio</a></p>
-      <p class="project-desc">An AI tool for vhs baar that turns instructors' rough notes into checked German course descriptions. Taha and I built it at the aim KI-Hackathon Heilbronn in November 2026, where it was one of three winning teams.</p>
-    </section>
+      <div id="colophonPanel" class="footer-note" hidden>
+        A small static page. No cookies, no trackers, no third-party scripts.
+      </div>
 
-    <section aria-labelledby="so-far-heading">
-      <h2 id="so-far-heading">So far</h2>
-      <ol class="timeline">
-        <li>
-          <span class="year">2026</span>
-          <span>Student Tech Track, Batch 4, TUM Venture Labs</span>
-        </li>
-        <li>
-          <span class="year">2026</span>
-          <span>Volunteer, TEDxHeilbronn</span>
-        </li>
-        <li>
-          <span class="year">2025</span>
-          <span>B.Sc. Information Engineering, TUM Campus Heilbronn</span>
-        </li>
-        <li>
-          <span class="year">2022 to 2024</span>
-          <span>Cambridge A-Levels, Riyadh</span>
-        </li>
-        <li class="next-item">
-          <span class="year">Next</span>
-          <span>CompTIA Security+ (target May 2027)</span>
-        </li>
-      </ol>
-    </section>
-
-    <footer>© 2026 Waleed Shahzad</footer>
-  </main>
+      <div id="inspectPanel" class="footer-note" hidden>
+        <dl class="inspect-grid">
+          <div class="inspect-item">
+            <dt>page size</dt>
+            <dd id="metricSize">—</dd>
+          </div>
+          <div class="inspect-item">
+            <dt>cookies</dt>
+            <dd id="metricCookies">—</dd>
+          </div>
+          <div class="inspect-item">
+            <dt>third-party requests</dt>
+            <dd id="metricThirdParty">—</dd>
+          </div>
+        </dl>
+      </div>
+    </footer>
+  </div>
 
   <script>
     (function () {
-      var encoded = "jnyrrq@jnyrrqfunumnq.zr";
-      var decoded = false;
-      var slot = document.getElementById("emailSlot");
-      var btn = document.getElementById("decodeBtn");
+      var srStatus = document.getElementById("srStatus");
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      function rot13(str) {
+      function prefersReduced() {
+        return reducedMotion && reducedMotion.matches;
+      }
+
+      function announce(msg) {
+        srStatus.textContent = "";
+        setTimeout(function () { srStatus.textContent = msg; }, 20);
+      }
+
+      function shiftText(str, steps) {
+        var s = ((steps % 26) + 26) % 26;
+        if (s === 0) return str;
         return str.replace(/[a-zA-Z]/g, function (c) {
           var base = c <= "Z" ? 65 : 97;
-          return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+          return String.fromCharCode(((c.charCodeAt(0) - base + s) % 26) + base);
         });
       }
 
-      btn.addEventListener("click", function () {
-        decoded = !decoded;
-        if (decoded) {
-          var addr = rot13(encoded);
-          var link = document.createElement("a");
-          link.href = "mailto:" + addr;
-          link.textContent = addr;
-          slot.textContent = "";
-          slot.className = "";
-          slot.appendChild(link);
-          btn.textContent = "rot13";
-          btn.setAttribute("aria-label", "Re-encode email address with ROT13");
-        } else {
-          slot.textContent = encoded;
-          slot.className = "email-code";
-          btn.textContent = "decode";
-          btn.setAttribute("aria-label", "Decode ROT13 email address");
+      var pageEncrypted = false;
+      var pageRolling = false;
+      var emailRolling = false;
+
+      // 1. Live local time in Heilbronn (Europe/Berlin)
+      var timeEl = document.getElementById("localTime");
+      function formatBerlinLine() {
+        try {
+          var fmt = new Intl.DateTimeFormat("de-DE", {
+            timeZone: "Europe/Berlin",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          });
+          return "Heilbronn, DE \u00b7 " + fmt.format(new Date());
+        } catch (e) {
+          return "Heilbronn, DE";
         }
+      }
+
+      function updateBerlinTime() {
+        if (pageRolling) return;
+        var plain = formatBerlinLine();
+        timeEl.textContent = pageEncrypted ? shiftText(plain, 13) : plain;
+      }
+      updateBerlinTime();
+      setInterval(updateBerlinTime, 30000);
+
+      // 2. Email decode with 13-step alphabet roll (<1s), screen-reader safe
+      var encodedEmail = "jnyrrq@jnyrrqfunumnq.zr";
+      var emailDecoded = false;
+      var emailSlot = document.getElementById("emailSlot");
+      var decodeBtn = document.getElementById("decodeBtn");
+
+      decodeBtn.addEventListener("click", function () {
+        if (emailRolling || pageRolling) return;
+        var targetDecoded = !emailDecoded;
+        var startStr = emailSlot.textContent;
+        var finalPlain = targetDecoded ? shiftText(encodedEmail, 13) : encodedEmail;
+        var finalDisplay = pageEncrypted ? shiftText(finalPlain, 13) : finalPlain;
+
+        function commitEmailState() {
+          emailDecoded = targetDecoded;
+          if (emailDecoded) {
+            var realAddr = shiftText(encodedEmail, 13);
+            var link = document.createElement("a");
+            link.href = "mailto:" + realAddr;
+            link.textContent = finalDisplay;
+            emailSlot.textContent = "";
+            emailSlot.className = "";
+            emailSlot.appendChild(link);
+            decodeBtn.textContent = pageEncrypted ? shiftText("rot13", 13) : "rot13";
+            decodeBtn.setAttribute("aria-label", "Re-encode email address with ROT13");
+            announce("Email address decoded.");
+          } else {
+            emailSlot.textContent = finalDisplay;
+            emailSlot.className = "email-code";
+            decodeBtn.textContent = pageEncrypted ? shiftText("decode", 13) : "decode";
+            decodeBtn.setAttribute("aria-label", "Decode ROT13 email address");
+            announce("Email address encoded with ROT13.");
+          }
+          emailSlot.removeAttribute("aria-hidden");
+          emailRolling = false;
+        }
+
+        if (prefersReduced()) {
+          commitEmailState();
+          return;
+        }
+
+        emailRolling = true;
+        emailSlot.setAttribute("aria-hidden", "true");
+        var step = 0;
+        var total = 13;
+        var intervalMs = 42; // 13 * 42ms = 546ms (< 1 second)
+
+        var timer = setInterval(function () {
+          step++;
+          if (step >= total) {
+            clearInterval(timer);
+            commitEmailState();
+          } else {
+            var cur = shiftText(startStr, step);
+            var existingLink = emailSlot.querySelector("a");
+            if (existingLink) {
+              existingLink.textContent = cur;
+            } else {
+              emailSlot.textContent = cur;
+            }
+          }
+        }, intervalMs);
+      });
+
+      // 3. Colophon disclosure
+      var colophonBtn = document.getElementById("colophonBtn");
+      var colophonPanel = document.getElementById("colophonPanel");
+      colophonBtn.addEventListener("click", function () {
+        var open = colophonPanel.hidden;
+        colophonPanel.hidden = !open;
+        colophonBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      // 4. [inspect]: real browser size (HTML + all loaded resources including screenshot), cookies, 3rd-party
+      var inspectBtn = document.getElementById("inspectBtn");
+      var inspectPanel = document.getElementById("inspectPanel");
+      var metricSize = document.getElementById("metricSize");
+      var metricCookies = document.getElementById("metricCookies");
+      var metricThirdParty = document.getElementById("metricThirdParty");
+
+      function measurePage() {
+        var htmlBytes = 0;
+        var resBytes = 0;
+        var thirdParty = 0;
+        var fileCount = 1;
+
+        if (window.performance && typeof performance.getEntriesByType === "function") {
+          var nav = performance.getEntriesByType("navigation");
+          if (nav && nav.length > 0) {
+            htmlBytes = nav[0].encodedBodySize || nav[0].transferSize || nav[0].decodedBodySize || 0;
+          }
+
+          var resources = performance.getEntriesByType("resource") || [];
+          for (var i = 0; i < resources.length; i++) {
+            var r = resources[i];
+            fileCount++;
+            resBytes += r.encodedBodySize || r.transferSize || r.decodedBodySize || 0;
+            try {
+              var u = new URL(r.name);
+              if ((u.protocol === "http:" || u.protocol === "https:") && u.origin !== location.origin) {
+                thirdParty++;
+              }
+            } catch (e) {}
+          }
+        }
+
+        if (htmlBytes === 0) {
+          htmlBytes = new Blob([document.documentElement.outerHTML]).size;
+        }
+
+        var totalBytes = htmlBytes + resBytes;
+        var sizeText = (totalBytes / 1024).toFixed(1) + " KB (" + fileCount + (fileCount === 1 ? " file" : " files") + ")";
+
+        var rawCookies = document.cookie ? document.cookie.trim() : "";
+        var cookieCount = rawCookies === "" ? 0 : rawCookies.split(";").filter(function (c) { return c.trim() !== ""; }).length;
+
+        var cText = String(cookieCount);
+        var tpText = String(thirdParty);
+
+        metricSize.textContent = pageEncrypted ? shiftText(sizeText, 13) : sizeText;
+        metricCookies.textContent = cText;
+        metricThirdParty.textContent = tpText;
+      }
+
+      inspectBtn.addEventListener("click", function () {
+        var open = inspectPanel.hidden;
+        if (open) {
+          measurePage();
+        }
+        inspectPanel.hidden = !open;
+        inspectBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      // 5. "encrypt this page" / "decrypt this page" ROT13 rolling toggle
+      var encryptBtn = document.getElementById("encryptBtn");
+      var pageRoot = document.querySelector(".page");
+
+      function collectTextNodes() {
+        var nodes = [];
+        var walker = document.createTreeWalker(pageRoot, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !/[a-zA-Z]/.test(node.nodeValue)) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            var parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            if (parent.closest("#encryptBtn") || parent.closest("script") || parent.closest("style")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        var n;
+        while ((n = walker.nextNode())) {
+          nodes.push({ node: n, base: n.nodeValue });
+        }
+        return nodes;
+      }
+
+      function lockHeights() {
+        var blocks = pageRoot.querySelectorAll("h1, h2, h3, p, dd, dt, li, .footer-note");
+        var locked = [];
+        for (var i = 0; i < blocks.length; i++) {
+          var el = blocks[i];
+          if (el.offsetHeight > 0) {
+            var prev = el.style.minHeight;
+            el.style.minHeight = el.getBoundingClientRect().height + "px";
+            locked.push({ el: el, prev: prev });
+          }
+        }
+        return locked;
+      }
+
+      function unlockHeights(locked) {
+        for (var i = 0; i < locked.length; i++) {
+          locked[i].el.style.minHeight = locked[i].prev;
+        }
+      }
+
+      encryptBtn.addEventListener("click", function () {
+        if (pageRolling || emailRolling) return;
+        var targets = collectTextNodes();
+        var nextEncrypted = !pageEncrypted;
+        var locked = lockHeights();
+
+        function finishPageToggle() {
+          for (var i = 0; i < targets.length; i++) {
+            targets[i].node.nodeValue = shiftText(targets[i].base, 13);
+          }
+          pageEncrypted = nextEncrypted;
+          encryptBtn.textContent = pageEncrypted ? "decrypt this page" : "encrypt this page";
+          encryptBtn.setAttribute("aria-pressed", String(pageEncrypted));
+          unlockHeights(locked);
+          pageRoot.removeAttribute("aria-hidden");
+          pageRolling = false;
+          announce(pageEncrypted ? "Page encrypted with ROT13." : "Page decrypted.");
+        }
+
+        if (prefersReduced()) {
+          finishPageToggle();
+          return;
+        }
+
+        pageRolling = true;
+        pageRoot.setAttribute("aria-hidden", "true");
+        var step = 0;
+        var total = 13;
+        var intervalMs = 42; // 13 * 42ms = 546ms (< 1 second)
+
+        var timer = setInterval(function () {
+          step++;
+          if (step >= total) {
+            clearInterval(timer);
+            finishPageToggle();
+          } else {
+            for (var i = 0; i < targets.length; i++) {
+              targets[i].node.nodeValue = shiftText(targets[i].base, step);
+            }
+          }
+        }, intervalMs);
       });
     })();
   </script>
