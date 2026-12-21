@@ -124,7 +124,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Street map of Heilbronn (black in both themes) and clock */
+    /* Street map of Heilbronn and clock */
     .place {
       display: flex;
       align-items: center;
@@ -134,7 +134,7 @@
     .map {
       position: relative;
       width: 360px;
-      background: #000;
+      border: 1px solid var(--rule);
     }
 
     .map img {
@@ -159,14 +159,13 @@
     .map-pin::before {
       content: "";
       position: absolute;
-      inset: 7px;
-      border: 2px solid #000;
+      inset: 4px;
+      border: 4px solid var(--paper);
       border-radius: 50%;
-      background: #8ab4f8;
+      background: var(--accent);
     }
 
     .map-pin:focus-visible {
-      outline-color: #8ab4f8;
       outline-offset: 0;
     }
 
@@ -176,8 +175,8 @@
       bottom: 100%;
       transform: translateX(-50%);
       padding: 0.2rem 0.55rem;
-      background: #8ab4f8;
-      color: #0b0f14;
+      background: var(--accent);
+      color: var(--paper);
       font-family: var(--sans);
       font-size: 0.8rem;
       font-weight: 600;
@@ -196,15 +195,15 @@
       right: 0;
       bottom: 0;
       padding: 0.1rem 0.4rem;
-      background: #000;
-      color: #c3c9d1;
+      background: var(--paper);
+      color: var(--muted);
       font-size: 0.68rem;
       line-height: 1.5;
       text-decoration: none;
     }
 
     .map-credit:hover {
-      color: #fff;
+      color: var(--accent);
       text-decoration: underline;
     }
 
@@ -453,6 +452,12 @@
       color: var(--accent);
     }
 
+    .trail-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
     .art {
       display: block;
       overflow: visible;
@@ -480,6 +485,7 @@
     }
 
     .trail:not(.live) {
+      position: relative;
       max-width: 520px;
     }
 
@@ -617,7 +623,7 @@
       position: absolute;
       left: 16px;
       bottom: 100%;
-      width: 212px;
+      width: var(--art-w);
     }
 
     .live .stop p {
@@ -877,7 +883,10 @@
     <div class="topbar">
       <div class="place">
         <div class="map">
-          <img src="map-heilbronn.svg" alt="Street map of central Heilbronn with the Neckar" width="760" height="400" />
+          <picture>
+            <source srcset="map-heilbronn-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img src="map-heilbronn-light.svg" alt="Street map of central Heilbronn with the Neckar" width="760" height="400" />
+          </picture>
           <button type="button" class="map-pin" aria-label="TUM Campus Heilbronn"><span class="map-label">TUM Campus Heilbronn</span></button>
           <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
         </div>
@@ -954,7 +963,10 @@
       </section>
 
       <section class="section trail-section" aria-labelledby="trail-heading">
-        <h2 id="trail-heading">How I got here</h2>
+        <div class="trail-head">
+          <h2 id="trail-heading">How I got here</h2>
+          <button type="button" id="walkBtn" class="inline-btn" hidden>walk the trail</button>
+        </div>
 
         <!-- ================= CHAPTERS =================
              One <li class="chapter"> per phase, in order.
@@ -1334,9 +1346,12 @@
       (function () {
         var trail = document.getElementById("trail");
         var chapters = Array.prototype.slice.call(trail.children);
-        var wide = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+        var wide = window.matchMedia("(min-width: 900px) and (min-height: 480px)");
+        var walkBtn = document.getElementById("walkBtn");
+        var asked = false;  // reduced motion is on, but the visitor pressed "walk the trail"
         var NS = "http://www.w3.org/2000/svg";
         var parts = [];
+        var plain = null;
         var queued = false;
         var lastWidth = 0;
         var lastHeight = 0;
@@ -1442,12 +1457,23 @@
             p.li.style.removeProperty("--text-x");
           });
           parts = [];
+          if (plain) plain.svg.remove();
+          plain = null;
           trail.classList.remove("live");
         }
 
         function build() {
           clear();
-          if (!wide.matches) return;
+          lastWidth = document.documentElement.clientWidth;
+          lastHeight = window.innerHeight;
+          walkBtn.hidden = !(wide.matches && prefersReduced() && !asked);
+          if (!wide.matches || (prefersReduced() && !asked)) {
+            // Plain vertical trail: the walker follows the straight line on the left.
+            plain = { svg: make("svg", "trail-svg", trail, { width: 1, height: 1, "aria-hidden": "true" }) };
+            addWalker(plain);
+            update();
+            return;
+          }
 
           var vw = document.documentElement.clientWidth;
           var vh = window.innerHeight;
@@ -1461,6 +1487,7 @@
           var line = lineIn;
 
           trail.style.setProperty("--trail-w", vw + "px");
+          trail.style.setProperty("--art-w", Math.round(Math.max(110, Math.min(212, (vh * 0.45 - 121) * 150 / 110))) + "px");
           trail.style.setProperty("--edge", edge + "px");
           trail.classList.add("live");
 
@@ -1577,8 +1604,6 @@
             addWalker(part);
             parts.push(part);
           });
-          lastWidth = vw;
-          lastHeight = vh;
           update();
         }
 
@@ -1602,8 +1627,22 @@
         var lastSpot = 0;
         var facing = 1;
 
+        function placeWalker(p, x, y, s) {
+          var swing = Math.sin(s / 11) * 6;
+          p.legs.setAttribute("d", "M0-14L" + swing.toFixed(1) + " 0M0-14L" + (-swing).toFixed(1) + " 0");
+          p.walker.setAttribute("transform", "translate(" + x.toFixed(1) + " " + (y - 3).toFixed(1) + ") scale(" + (facing * 1.7) + " 1.7)");
+        }
+
         function update() {
           queued = false;
+          if (plain) {
+            var last = chapters[chapters.length - 1];
+            var end = last.hasAttribute("data-next") ? last.offsetTop - 6 : trail.offsetHeight;
+            var y0 = prefersReduced() ? end : window.innerHeight * 0.55 - trail.getBoundingClientRect().top;
+            y0 = Math.max(24, Math.min(end, y0));
+            facing = 1;
+            placeWalker(plain, 1.5, y0, prefersReduced() ? 12 : y0);
+          }
           if (!parts.length) return;
           var found = -1;
           var walked = parts.map(walkedLength);
@@ -1623,10 +1662,7 @@
             var back = spot < lastSpot - 0.5;
             if (Math.abs(spot - lastSpot) > 0.5 && Math.abs(slope) > 0.8) facing = (slope > 0) === !back ? 1 : -1;
             lastSpot = spot;
-            var swing = Math.sin(s / 11) * 6;
-            var legs = "M0-14L" + swing.toFixed(1) + " 0M0-14L" + (-swing).toFixed(1) + " 0";
-            p.legs.setAttribute("d", legs);
-            p.walker.setAttribute("transform", "translate(" + x.toFixed(1) + " " + (y - 3).toFixed(1) + ") scale(" + (facing * 1.25) + " 1.25)");
+            placeWalker(p, x, y, s);
           });
         }
 
@@ -1641,7 +1677,14 @@
         window.addEventListener("resize", function () {
           if (document.documentElement.clientWidth !== lastWidth || window.innerHeight !== lastHeight) build();
         });
-        if (wide.addEventListener) wide.addEventListener("change", build);
+        [wide, reducedMotion].forEach(function (q) {
+          if (q.addEventListener) q.addEventListener("change", build);
+        });
+        walkBtn.addEventListener("click", function () {
+          asked = true;
+          build();
+          document.getElementById("trail-heading").scrollIntoView();
+        });
         build();
       })();
     })();
