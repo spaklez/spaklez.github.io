@@ -1,4 +1,4 @@
-WALEED SHAHZAD
+MUHAMMAD WALEED SHAHZAD
 Heilbronn, DE
 
 GitHub:   https://github.com/spaklez
@@ -10,9 +10,8 @@ ABOUT
 Hi, I'm Waleed. I study Information Engineering at TUM Campus Heilbronn,
 and I'm most interested in where AI and cyber security meet.
 
-Away from the laptop I hike a lot (https://www.komoot.com/user/5682328358487),
-cook, and usually have music on (https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n).
-My last logged hike was the Feldbergsteig: 13 km, 510 m up.
+Away from the laptop I hike a lot (https://www.komoot.com/user/5682328358487)
+and usually have music on (https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n).
 
 NOW (updated Dec 2026)
 ----------------------
@@ -28,14 +27,22 @@ An AI tool for vhs baar that turns instructors' rough notes into checked
 German course descriptions. Taha and I built it at the aim KI-Hackathon
 Heilbronn in November 2026, where we were one of three winning teams.
 
-SO FAR
-------
-2022 to 2024  Cambridge A-Levels, Riyadh
-2025          B.Sc. Information Engineering, TUM Campus Heilbronn
-2026          Student Tech Track, Batch 4, TUM Venture Labs
-2026          Volunteer, TEDxHeilbronn
-Next          CompTIA Security+ (target May 2027)
+HOW I GOT HERE
+--------------
+Riyadh, 2022 to 2024
+  Cambridge A-Levels: Pure Mathematics, Computer Science, Chemistry and Physics.
+  Deputy Head Boy, 2023 to 2024.
+
+Heilbronn, 2025 to now
+  Oct 2025  Started B.Sc. Information Engineering at TUM Campus Heilbronn.
+  2026      Student Tech Track, Batch 4, at TUM Venture Labs.
+  Nov 2026  aim KI-Hackathon Heilbronn. One of three winning teams, with TextStudio.
+  Nov 2026  Volunteered at TEDxHeilbronn.
+
+Next
+  CompTIA Security+, target May 2027.
 
 ---
 A small static page. No cookies, no trackers, no third-party scripts.
-(c) 2026 Waleed Shahzad
+Map data (c) OpenStreetMap contributors: https://www.openstreetmap.org/copyright
+(c) 2026 Muhammad Waleed Shahzad

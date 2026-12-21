@@ -5,8 +5,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waleed Shahzad</title>
-  <meta name="description" content="Waleed Shahzad — Information Engineering student at TUM Campus Heilbronn, interested in where AI and cyber security meet." />
+  <title>Muhammad Waleed Shahzad</title>
+  <meta name="description" content="Muhammad Waleed Shahzad, Information Engineering student at TUM Campus Heilbronn, interested in where AI and cyber security meet." />
   <style>
     :root {
       --paper: #f5f6f2;
@@ -14,6 +14,7 @@
       --ink: #14171a;
       --muted: #505863;
       --rule: #d4d8cf;
+      --trail-ahead: #a3a99f;
       --accent: #1d3b66;
       --accent-hover: #132847;
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
@@ -28,6 +29,7 @@
         --ink: #e7eaee;
         --muted: #98a2b0;
         --rule: #2b323b;
+        --trail-ahead: #5b6572;
         --accent: #8ab4f8;
         --accent-hover: #b3d0ff;
       }
@@ -107,9 +109,9 @@
     .topbar {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 0.5rem 1.75rem;
+      gap: 1rem 1.75rem;
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--rule);
     }
@@ -121,6 +123,108 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+
+    /* Street map of Heilbronn (black in both themes) and clock */
+    .place {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .map {
+      position: relative;
+      width: 360px;
+      background: #000;
+    }
+
+    .map img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-pin {
+      position: absolute;
+      left: 52%;
+      top: 36.1%;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .map-pin::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      background: #8ab4f8;
+    }
+
+    .map-pin:focus-visible {
+      outline-color: #8ab4f8;
+      outline-offset: 0;
+    }
+
+    .map-label {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%);
+      padding: 0.2rem 0.55rem;
+      background: #8ab4f8;
+      color: #0b0f14;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+      visibility: hidden;
+    }
+
+    .map-pin:hover .map-label,
+    .map-pin:focus .map-label {
+      visibility: visible;
+    }
+
+    .map-credit {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 0.1rem 0.4rem;
+      background: #000;
+      color: #c3c9d1;
+      font-size: 0.68rem;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+
+    .map-credit:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .clock {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .clock svg {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .clock .minor { stroke: var(--muted); stroke-width: 1.2; }
+    .clock .hour { stroke-width: 3.6; }
+    .clock .second { stroke: var(--accent); stroke-width: 1.3; }
+    .clock .hub { fill: var(--accent); stroke: none; }
 
     .links {
       display: flex;
@@ -320,83 +424,232 @@
       text-wrap: pretty;
     }
 
-    /* So far: horizontal full-width timeline on >= 1000px */
-    .timeline {
+    /* "How I got here". Base version: a plain vertical trail (phones, reduced motion, no JS) */
+    .trail,
+    .stops {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0 1.5rem;
     }
 
-    .timeline li {
-      display: grid;
-      grid-template-rows: 26px 22px 1fr;
-      align-items: start;
+    .trail p {
+      margin: 0 0 0.5rem;
+      max-width: 34ch;
+      text-wrap: pretty;
     }
 
-    .year {
+    .trail h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .trail .when {
+      margin-bottom: 0.6rem;
       font-family: var(--mono);
       font-size: 0.82rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      padding-bottom: 0.55rem;
-      white-space: nowrap;
-    }
-
-    .timeline li.next-item .year {
       color: var(--accent);
-      font-weight: 600;
     }
 
-    .dot-rail {
+    .art {
+      display: block;
+      overflow: visible;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .art .hi {
+      stroke: var(--accent);
+    }
+
+    .chapter-map {
+      border-radius: 50%;
+      opacity: 0.16;
+      filter: invert(1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .chapter-map {
+        filter: none;
+      }
+    }
+
+    .trail:not(.live) {
+      max-width: 520px;
+    }
+
+    .trail:not(.live) .chapter {
       position: relative;
-      height: 22px;
-      display: flex;
-      align-items: center;
+      padding: 0 0 2.25rem 1.75rem;
+      border-left: 3px solid var(--accent);
     }
 
-    .dot-rail::before {
+    .trail:not(.live) .chapter::before,
+    .trail:not(.live) .stop::before {
       content: "";
       position: absolute;
-      left: 0;
-      right: -1.5rem;
-      top: 50%;
-      height: 1px;
-      background-color: var(--rule);
-    }
-
-    .timeline li:first-child .dot-rail::before {
-      left: 4px;
-    }
-
-    .timeline li:last-child .dot-rail::before {
-      right: 0;
-    }
-
-    .dot {
-      position: relative;
-      z-index: 1;
-      width: 9px;
-      height: 9px;
+      left: calc(-1.75rem - 8px);
+      top: 0.65rem;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background-color: var(--ink);
+      background: var(--accent);
     }
 
-    .timeline li.next-item .dot {
-      width: 10px;
-      height: 10px;
-      background-color: var(--paper);
+    .trail:not(.live) .chapter::before {
+      left: -8px;
+    }
+
+    .trail:not(.live) .chapter[data-next] {
+      border-left: 3px dashed var(--rule);
+      padding-bottom: 1rem;
+    }
+
+    .trail:not(.live) .chapter[data-next]::before {
+      background: var(--paper);
       border: 2px solid var(--accent);
     }
 
-    .milestone {
-      padding-top: 0.65rem;
-      font-size: 0.95rem;
-      line-height: 1.48;
-      color: var(--ink);
+    .trail:not(.live) .stop {
+      position: relative;
+      margin-top: 1.75rem;
     }
+
+    .trail:not(.live) .stop::before {
+      top: 0.3rem;
+    }
+
+    .trail:not(.live) .art {
+      float: right;
+      width: 96px;
+      margin: 0 0 0.5rem 1rem;
+    }
+
+    .trail:not(.live) .stop::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .trail:not(.live) .chapter-map {
+      position: absolute;
+      right: 0;
+      top: -1rem;
+      width: 118px;
+      height: auto;
+    }
+
+    /* Laptop version, switched on by the script. Scrolling stays native:
+       the "right" chapter is a sticky box and the script only reads the scroll position. */
+    .trail.live {
+      position: relative;
+      width: var(--trail-w);
+      margin-left: calc((100% - var(--trail-w)) / 2);
+    }
+
+    .live .chapter {
+      position: relative;
+    }
+
+    .live .chapter[data-dir="down"] {
+      min-height: 600px;
+    }
+
+    .live .chapter[data-next] {
+      min-height: 440px;
+    }
+
+    .live .chapter-body {
+      position: absolute;
+      left: var(--text-x);
+      top: 64px;
+      z-index: 1;
+      font-size: 1.12rem;
+    }
+
+    .live .chapter[data-next] .chapter-body {
+      top: 190px;
+    }
+
+    .live h3 {
+      font-size: 2.9rem;
+    }
+
+    .live .chapter-map {
+      position: absolute;
+      right: var(--edge);
+      top: 20px;
+      width: min(500px, 40vw);
+      height: auto;
+    }
+
+    .live .pin-box {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      overflow: clip visible;
+    }
+
+    .live .pin-box .chapter-body {
+      top: 13vh;
+    }
+
+    .live .strip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .live .stop {
+      position: absolute;
+      width: var(--stop-w);
+    }
+
+    .live .stop .art {
+      position: absolute;
+      left: 16px;
+      bottom: 100%;
+      width: 212px;
+    }
+
+    .live .stop p {
+      font-size: 1.14rem;
+      line-height: 1.5;
+    }
+
+    .live .stop .when {
+      padding-top: 26px;
+      font-size: 0.86rem;
+    }
+
+    .trail-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      overflow: visible;
+      pointer-events: none;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .trail-svg .ahead { stroke: var(--trail-ahead); stroke-width: 2; }
+    .trail-svg .walked { stroke: var(--accent); stroke-width: 4; }
+    .trail-svg .future { stroke: var(--trail-ahead); stroke-width: 2.5; stroke-dasharray: 2 11; }
+    .trail-svg .tree { stroke: var(--trail-ahead); stroke-width: 1.6; }
+    .trail-svg .dot { fill: var(--paper); stroke: var(--trail-ahead); stroke-width: 2; }
+    .trail-svg .dot.on { fill: var(--accent); stroke: var(--accent); }
+    .trail-svg .walker { stroke: var(--accent); stroke-width: 2.6; }
+    .trail-svg .walker .halo { stroke: var(--paper); stroke-width: 8; }
+    .trail-svg .walker circle { fill: var(--accent); }
 
     /* Footer */
     footer {
@@ -523,66 +776,9 @@
       .project-info {
         grid-column: 8 / span 5;
       }
-
-      /* Vertical timeline below 1000px so 5 entries never cramp */
-      .timeline {
-        display: block;
-        position: relative;
-      }
-
-      .timeline li {
-        position: relative;
-        display: grid;
-        grid-template-columns: 18px 110px 1fr;
-        grid-template-rows: auto;
-        gap: 0 0.85rem;
-        align-items: baseline;
-        padding-bottom: 1.15rem;
-      }
-
-      .timeline li:last-child {
-        padding-bottom: 0;
-      }
-
-      .timeline li::before {
-        content: "";
-        position: absolute;
-        left: 4px;
-        top: 10px;
-        bottom: -10px;
-        width: 1px;
-        background-color: var(--rule);
-      }
-
-      .timeline li:last-child::before {
-        display: none;
-      }
-
-      .dot-rail {
-        grid-column: 1;
-        grid-row: 1;
-        height: 20px;
-        align-self: start;
-      }
-
-      .dot-rail::before {
-        display: none;
-      }
-
-      .year {
-        grid-column: 2;
-        grid-row: 1;
-        padding-bottom: 0;
-      }
-
-      .milestone {
-        grid-column: 3;
-        grid-row: 1;
-        padding-top: 0;
-      }
     }
 
-    /* Below 600px: one column, name ~44px, Now straight after intro, vertical timeline */
+    /* Below 600px: one column, name ~44px, Now straight after intro */
     @media (max-width: 599px) {
       .page {
         padding: 1.25rem 1.15rem 2.5rem;
@@ -633,25 +829,26 @@
         grid-column: auto;
       }
 
-      .timeline li {
-        grid-template-columns: 18px 1fr;
-        gap: 0.12rem 0.75rem;
-        padding-bottom: 1.1rem;
+      .map {
+        width: 100%;
       }
 
-      .dot-rail {
-        grid-column: 1;
-        grid-row: 1;
+      .place {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
       }
 
-      .year {
-        grid-column: 2;
-        grid-row: 1;
+      .clock {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.9rem;
       }
 
-      .milestone {
-        grid-column: 2;
-        grid-row: 2;
+      .clock svg {
+        width: 60px;
+        height: 60px;
       }
 
       footer {
@@ -678,7 +875,25 @@
 
   <div class="page">
     <div class="topbar">
-      <p class="meta-line" id="localTime">Heilbronn, DE</p>
+      <div class="place">
+        <div class="map">
+          <img src="map-heilbronn.svg" alt="Street map of central Heilbronn with the Neckar" width="760" height="400" />
+          <button type="button" class="map-pin" aria-label="TUM Campus Heilbronn"><span class="map-label">TUM Campus Heilbronn</span></button>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+        </div>
+        <div class="clock">
+          <svg id="clockFace" viewBox="0 0 100 100" width="92" height="92" aria-hidden="true" hidden>
+            <circle cx="50" cy="50" r="47" />
+            <path d="M50 8v7M50 85v7M8 50h7M85 50h7" />
+            <path class="minor" d="M71 13.6l-2 3.5M86.4 29l-3.5 2M86.4 71l-3.5-2M71 86.4l-2-3.5M29 86.4l2-3.5M13.6 71l3.5-2M13.6 29l3.5 2M29 13.6l2 3.5" />
+            <path id="handHour" class="hour" d="M50 50V27" />
+            <path id="handMinute" d="M50 50V15" />
+            <path id="handSecond" class="second" d="M50 58V13" />
+            <circle class="hub" cx="50" cy="50" r="2.5" />
+          </svg>
+          <p class="meta-line">Heilbronn, DE<br /><time id="localTime"></time></p>
+        </div>
+      </div>
       <nav class="links" aria-label="Links">
         <a href="https://github.com/spaklez" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/muhammad-waleed-shahzad-783446317" target="_blank" rel="noopener">LinkedIn</a>
@@ -691,11 +906,11 @@
 
     <main id="content">
       <header class="hero">
-        <h1>Waleed Shahzad</h1>
+        <h1>Muhammad Waleed Shahzad</h1>
         <div class="hero-grid">
           <div class="intro">
             <p>Hi, I'm Waleed. I study Information Engineering at TUM Campus Heilbronn, and I'm most interested in where AI and cyber security meet.</p>
-            <p>Away from the laptop I <a href="https://www.komoot.com/user/5682328358487" target="_blank" rel="noopener">hike a lot</a>, cook, and usually have <a href="https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n" target="_blank" rel="noopener">music</a> on. My last logged hike was the Feldbergsteig: 13&nbsp;km, 510&nbsp;m&nbsp;up.</p>
+            <p>Away from the laptop I <a href="https://www.komoot.com/user/5682328358487" target="_blank" rel="noopener">hike a lot</a> and usually have <a href="https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n" target="_blank" rel="noopener">music</a> on.</p>
           </div>
 
           <aside class="now-notebook" aria-labelledby="now-heading">
@@ -738,41 +953,73 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="so-far-heading">
-        <h2 id="so-far-heading">So far</h2>
-        <ol class="timeline">
-          <li>
-            <span class="year">2022 to 2024</span>
-            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
-            <span class="milestone">Cambridge A-Levels, Riyadh</span>
+      <section class="section trail-section" aria-labelledby="trail-heading">
+        <h2 id="trail-heading">How I got here</h2>
+
+        <!-- ================= CHAPTERS =================
+             One <li class="chapter"> per phase, in order.
+             data-dir="down"   the trail runs down the page
+             data-dir="right"  the trail runs sideways through its <li class="stop"> items
+             data-next         still ahead: dashed line, the walker stops before it
+             To add a phase, copy a whole chapter and change the text.
+             A "right" chapter needs a "down" chapter before it.
+             ============================================ -->
+        <ol class="trail" id="trail">
+
+          <li class="chapter" data-dir="down">
+            <div class="chapter-body">
+              <h3>Riyadh</h3>
+              <p class="when">2022 to 2024</p>
+              <p>Cambridge A-Levels: Pure Mathematics, Computer Science, Chemistry and Physics.</p>
+              <p>Deputy Head Boy, 2023 to 2024.</p>
+            </div>
+            <img class="chapter-map" src="map-riyadh.svg" alt="" width="900" height="900" />
           </li>
-          <li>
-            <span class="year">2025</span>
-            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
-            <span class="milestone">B.Sc. Information Engineering, TUM Campus Heilbronn</span>
+
+          <li class="chapter" data-dir="right">
+            <div class="chapter-body">
+              <h3>Heilbronn</h3>
+              <p class="when">2025 to now</p>
+            </div>
+            <ol class="stops">
+              <li class="stop">
+                <svg class="art" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 110V44h84v66M92 110V22h46v88M8 44l84 0M20 58h14v12H20zM43 58h14v12H43zM66 58h14v12H66zM20 82h14v12H20zM66 82h14v12H66zM43 110V82h14v28M103 34h24M103 48h24M103 62h24M103 76h24M103 90h24M115 22V6M115 6h15v9h-15"/></svg>
+                <p class="when">Oct 2025</p>
+                <p>Started B.Sc. Information Engineering at TUM Campus Heilbronn.</p>
+              </li>
+              <li class="stop">
+                <svg class="art" viewBox="0 0 150 110" aria-hidden="true"><path d="M22 14h106v66H22zM42 80l-10 30M108 80l10 30M75 80v18M75 14V6"/><path class="hi" d="M34 26h18v16H34zM60 26h18v16H60zM34 50h18v16H34z"/><path d="M92 32h24M92 42h16M62 60c10-10 16 8 26-2s14 2 26-6"/></svg>
+                <p class="when">2026</p>
+                <p>Student Tech Track, Batch 4, at TUM Venture Labs.</p>
+              </li>
+              <li class="stop">
+                <svg class="art" viewBox="0 0 150 110" aria-hidden="true"><path d="M6 76h138M18 76v34M132 76v34M22 70h62l6 6H16zM28 70V34h50v36M46 46l-7 6 7 6M60 46l7 6-7 6M56 43l-6 18"/><path class="hi" d="M102 38h22v10c0 9-5 13-11 13s-11-4-11-13zM102 42h-7c0 8 3 11 8 11M124 42h7c0 8-3 11-8 11M113 61v9M104 76v-6h18v6"/></svg>
+                <p class="when">Nov 2026</p>
+                <p>aim KI-Hackathon Heilbronn. One of three winning teams, with TextStudio.</p>
+              </li>
+              <li class="stop">
+                <svg class="art" viewBox="0 0 150 110" aria-hidden="true"><path d="M4 110V96h142v14M75 96V44M62 96h26M18 6h22l6 14H12zM110 6h22l6 14h-26zM29 6V0M121 6V0"/><path class="hi" d="M68 28a7 7 0 0 1 14 0v9a7 7 0 0 1-14 0zM62 36c0 17 26 17 26 0"/><path stroke-dasharray="2 6" d="M22 26l28 62M116 26L98 88"/></svg>
+                <p class="when">Nov 2026</p>
+                <p>Volunteered at TEDxHeilbronn.</p>
+              </li>
+            </ol>
           </li>
-          <li>
-            <span class="year">2026</span>
-            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
-            <span class="milestone">Student Tech Track, Batch 4, TUM Venture Labs</span>
+
+          <li class="chapter" data-dir="down" data-next>
+            <div class="chapter-body">
+              <h3>Next</h3>
+              <p>CompTIA Security+, target May 2027.</p>
+            </div>
           </li>
-          <li>
-            <span class="year">2026</span>
-            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
-            <span class="milestone">Volunteer, TEDxHeilbronn</span>
-          </li>
-          <li class="next-item">
-            <span class="year">Next</span>
-            <span class="dot-rail" aria-hidden="true"><span class="dot"></span></span>
-            <span class="milestone">CompTIA Security+ (target May 2027)</span>
-          </li>
+
         </ol>
+        <!-- =============== END CHAPTERS =============== -->
       </section>
     </main>
 
     <footer>
       <div class="footer-row">
-        <span class="footer-group">© 2026 Waleed Shahzad<span class="footer-sep" aria-hidden="true">·</span></span>
+        <span class="footer-group">© 2026 Muhammad Waleed Shahzad<span class="footer-sep" aria-hidden="true">·</span></span>
         <span class="footer-group"><button type="button" id="colophonBtn" class="footer-link" aria-expanded="false" aria-controls="colophonPanel">colophon</button><span class="footer-sep" aria-hidden="true">·</span></span>
         <span class="footer-group"><a class="footer-link" href="cv.txt">plain text</a><span class="footer-sep" aria-hidden="true">·</span></span>
         <span class="footer-group"><button type="button" id="inspectBtn" class="inspect-btn" aria-expanded="false" aria-controls="inspectPanel">[inspect]</button><span class="footer-sep" aria-hidden="true">·</span></span>
@@ -829,29 +1076,36 @@
       var pageRolling = false;
       var emailRolling = false;
 
-      // 1. Live local time in Heilbronn (Europe/Berlin)
+      // 1. Clock: real time in Heilbronn (Europe/Berlin)
       var timeEl = document.getElementById("localTime");
-      function formatBerlinLine() {
-        try {
-          var fmt = new Intl.DateTimeFormat("de-DE", {
-            timeZone: "Europe/Berlin",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          });
-          return "Heilbronn, DE \u00b7 " + fmt.format(new Date());
-        } catch (e) {
-          return "Heilbronn, DE";
-        }
+      var clockFace = document.getElementById("clockFace");
+      var handHour = document.getElementById("handHour");
+      var handMinute = document.getElementById("handMinute");
+      var handSecond = document.getElementById("handSecond");
+      var berlin = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+
+      function turn(hand, degrees) {
+        hand.setAttribute("transform", "rotate(" + degrees + " 50 50)");
       }
 
-      function updateBerlinTime() {
-        if (pageRolling) return;
-        var plain = formatBerlinLine();
-        timeEl.textContent = pageEncrypted ? shiftText(plain, 13) : plain;
+      function updateClock() {
+        var t = berlin.format(new Date()).split(":").map(Number);
+        var text = ("0" + t[0]).slice(-2) + ":" + ("0" + t[1]).slice(-2);
+        if (timeEl.textContent !== text) timeEl.textContent = text;
+        turn(handHour, (t[0] % 12) * 30 + t[1] / 2);
+        turn(handMinute, t[1] * 6 + t[2] / 10);
+        turn(handSecond, t[2] * 6);
+        handSecond.style.display = prefersReduced() ? "none" : "";
       }
-      updateBerlinTime();
-      setInterval(updateBerlinTime, 30000);
+      updateClock();
+      clockFace.removeAttribute("hidden");
+      setInterval(updateClock, 1000);
 
       // 2. Email decode with 13-step alphabet roll (<1s), screen-reader safe
       var encodedEmail = "jnyrrq@jnyrrqfunumnq.zr";
@@ -1075,6 +1329,321 @@
           }
         }, intervalMs);
       });
+
+      // 6. "How I got here": the trail. Reads the scroll position, never changes it.
+      (function () {
+        var trail = document.getElementById("trail");
+        var chapters = Array.prototype.slice.call(trail.children);
+        var wide = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+        var NS = "http://www.w3.org/2000/svg";
+        var parts = [];
+        var queued = false;
+        var lastWidth = 0;
+        var lastHeight = 0;
+
+        function make(tag, cls, parent, attrs) {
+          var el = document.createElementNS(NS, tag);
+          if (cls) el.setAttribute("class", cls);
+          for (var k in attrs || {}) el.setAttribute(k, attrs[k]);
+          parent.appendChild(el);
+          return el;
+        }
+
+        function smooth(t) {
+          t = Math.max(0, Math.min(1, t));
+          return t * t * (3 - 2 * t);
+        }
+
+        // Points of a winding path straight down from (x, 0) to (x, height).
+        function winding(x, height, amp) {
+          var pts = [];
+          var bends = Math.max(1, Math.round(height / 210));
+          for (var y = 0; y <= height; y += 3) {
+            var calm = smooth(Math.min(y, height - y) / 90);
+            pts.push([x + amp * calm * Math.sin(2 * Math.PI * bends * y / height), y]);
+          }
+          pts.push([x, height]);
+          return pts;
+        }
+
+        function lengths(pts) {
+          var out = [0];
+          for (var i = 1; i < pts.length; i++) {
+            out.push(out[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+          }
+          return out;
+        }
+
+        // Interpolates between two sorted number lists: value v in "from" to its place in "to".
+        function lookup(from, to, v) {
+          var lo = 0;
+          var hi = from.length - 1;
+          if (v <= from[0]) return to[0];
+          if (v >= from[hi]) return to[hi];
+          while (hi - lo > 1) {
+            var mid = (lo + hi) >> 1;
+            if (from[mid] <= v) lo = mid; else hi = mid;
+          }
+          var t = (v - from[lo]) / ((from[hi] - from[lo]) || 1);
+          return to[lo] + (to[hi] - to[lo]) * t;
+        }
+
+        function toPath(pts) {
+          return "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("L");
+        }
+
+        function drawPart(host, pts, width, height) {
+          var svg = make("svg", "trail-svg", host, { width: width, height: height, "aria-hidden": "true" });
+          var len = lengths(pts);
+          var part = { svg: svg, pts: pts, len: len, total: len[len.length - 1], dots: [] };
+          part.xs = pts.map(function (p) { return p[0]; });
+          part.ys = pts.map(function (p) { return p[1]; });
+          part.ahead = make("path", "ahead", svg, { d: toPath(pts) });
+          part.walked = make("path", "walked", svg, { d: toPath(pts) });
+          part.walked.style.strokeDasharray = part.total + " " + (part.total + 10);
+          return part;
+        }
+
+        function addDot(part, x, y, at) {
+          part.dots.push({ at: at, el: make("circle", "dot", part.svg, { cx: x, cy: y, r: 7 }) });
+        }
+
+        function addWalker(part) {
+          var g = make("g", "walker", part.svg);
+          var body = "M0-29L0-14M-1-25L7-18M7-22L11 0M-7-26h4v10h-4z";
+          var halo = make("path", "halo", g, { d: body });
+          make("path", "", g, { d: body });
+          make("circle", "", g, { cx: 1, cy: -35, r: 4 });
+          part.legs = make("path", "", g);
+          part.halo = halo;
+          part.walker = g;
+        }
+
+        function addTree(part, x, y, h) {
+          var w = h * 0.3;
+          make("path", "tree", part.svg, {
+            d: "M" + x + " " + y + "v" + (-h) +
+               "M" + (x - w) + " " + (y - h * 0.2) + "L" + x + " " + (y - h * 0.55) + "L" + (x + w) + " " + (y - h * 0.2) +
+               "M" + (x - w * 0.7) + " " + (y - h * 0.5) + "L" + x + " " + (y - h) + "L" + (x + w * 0.7) + " " + (y - h * 0.5)
+          });
+        }
+
+        function clear() {
+          parts.forEach(function (p) {
+            p.svg.remove();
+            if (p.box) {
+              while (p.strip.firstChild) p.box.appendChild(p.strip.firstChild);
+              p.strip.remove();
+              while (p.box.firstChild) p.li.appendChild(p.box.firstChild);
+              p.box.remove();
+              p.li.style.height = "";
+              p.stops.forEach(function (s) { s.style.left = s.style.top = ""; });
+            }
+            p.li.style.removeProperty("--text-x");
+          });
+          parts = [];
+          trail.classList.remove("live");
+        }
+
+        function build() {
+          clear();
+          if (!wide.matches) return;
+
+          var vw = document.documentElement.clientWidth;
+          var vh = window.innerHeight;
+          var column = trail.parentElement.getBoundingClientRect();
+          var edge = column.left;
+          var bend = 46;
+          var ground = Math.round(vh * 0.58);  // height of the sideways stretch
+          var lineIn = ground - bend;          // where the walker is on screen before it
+          var lineOut = ground + bend;         // and after it
+          var x = edge + 56;
+          var line = lineIn;
+
+          trail.style.setProperty("--trail-w", vw + "px");
+          trail.style.setProperty("--edge", edge + "px");
+          trail.classList.add("live");
+
+          chapters.forEach(function (li, index) {
+            var part;
+            li.style.setProperty("--text-x", (x + 96) + "px");
+
+            if (li.dataset.dir === "right") {
+              var gap = Math.max(370, Math.min(500, vw * 0.32));
+              var stops = Array.prototype.slice.call(li.querySelectorAll(".stop"));
+              var box = document.createElement("div");
+              var strip = document.createElement("div");
+              box.className = "pin-box";
+              strip.className = "strip";
+              while (li.firstChild) box.appendChild(li.firstChild);
+              li.appendChild(box);
+              var list = box.querySelector(".stops");
+              box.appendChild(strip);
+              strip.appendChild(list);
+
+              var first = x + 150;
+              var endX = first + gap * stops.length + 30;
+              var exitX = edge + column.width * 0.46;
+              var shift = endX - exitX;
+              var hills = [-10, 22, -26, 12];
+              var keys = [[x + bend, ground]];
+              var spots = [];
+              stops.forEach(function (stop, i) {
+                var sx = first + gap * i;
+                var sy = ground + hills[i % hills.length];
+                spots.push([sx, sy]);
+                keys.push([sx - 6, sy], [sx + 236, sy]);
+                stop.style.left = sx + "px";
+                stop.style.top = sy + "px";
+              });
+              keys.push([endX - bend, ground]);
+              trail.style.setProperty("--stop-w", (gap - 60) + "px");
+
+              var pts = winding(x, lineIn, 22);
+              var a;
+              for (a = 3; a < 90; a += 3) {
+                pts.push([x + bend - bend * Math.cos(a * Math.PI / 180), lineIn + bend * Math.sin(a * Math.PI / 180)]);
+              }
+              for (var k = 0; k < keys.length - 1; k++) {
+                for (var gx = keys[k][0]; gx < keys[k + 1][0]; gx += 4) {
+                  var t = smooth((gx - keys[k][0]) / (keys[k + 1][0] - keys[k][0]));
+                  pts.push([gx, keys[k][1] + (keys[k + 1][1] - keys[k][1]) * t]);
+                }
+              }
+              for (a = 0; a <= 90; a += 3) {
+                pts.push([endX - bend + bend * Math.sin(a * Math.PI / 180), ground + bend - bend * Math.cos(a * Math.PI / 180)]);
+              }
+              winding(0, vh - lineOut, 14).slice(1).forEach(function (p) { pts.push([endX + p[0], lineOut + p[1]]); });
+
+              part = drawPart(strip, pts, endX + 60, vh);
+              part.box = box;
+              part.strip = strip;
+              part.stops = stops;
+              part.shift = shift;
+              part.pan = Math.round(shift * 0.85);
+              part.sIn = lookup(part.ys.slice(0, 40), part.len.slice(0, 40), 0);
+              for (var j = 0; j < pts.length; j++) {
+                if (pts[j][1] <= lineIn && pts[j][0] < x + bend / 2) part.iIn = j;
+                if (pts[j][0] <= endX + 1 && pts[j][1] <= lineOut + 0.01) part.iOut = j;
+              }
+              part.lineIn = lineIn;
+              part.lineOut = lineOut;
+              li.style.height = (vh + part.pan) + "px";
+
+              var from = part.iIn;
+              var hx = part.xs.slice(from, part.iOut);
+              var hl = part.len.slice(from, part.iOut);
+              spots.forEach(function (s, i) {
+                addDot(part, s[0], s[1], lookup(hx, hl, s[0]));
+                var tx = s[0] + 246 + (gap - 246) * 0.38;
+                [[tx, 44], [tx + 26, 60]].forEach(function (tr) {
+                  if (tr[0] < endX - bend) {
+                    var hy = lookup(hx, part.ys.slice(from, part.iOut), tr[0]);
+                    addTree(part, tr[0], hy - 1, tr[1]);
+                  }
+                });
+              });
+              x = exitX;
+              line = lineOut;
+              part.kind = "right";
+            } else {
+              var height = li.offsetHeight;
+              var next = chapters[index + 1];
+              var ahead = li.hasAttribute("data-next");
+              part = drawPart(li, winding(x, height, ahead ? 26 : 40), vw, height);
+              part.kind = "down";
+              part.height = height;
+              part.lineA = line;
+              part.lineB = next && next.dataset.dir === "right" ? lineIn : line;
+              part.stopAt = height;
+              if (index === 0) addDot(part, x, 0, 0);
+              if (ahead) {
+                // Walked and solid up to here; dashed and fading out after it.
+                part.stopAt = 120;
+                var cut = part.ys.findIndex(function (y) { return y >= 120; });
+                part.ahead.setAttribute("d", toPath(part.pts.slice(0, cut + 1)));
+                var pieces = 8;
+                for (var q = 0; q < pieces; q++) {
+                  var i0 = cut + Math.round((part.pts.length - 1 - cut) * q / pieces);
+                  var i1 = cut + Math.round((part.pts.length - 1 - cut) * (q + 1) / pieces);
+                  make("path", "future", part.svg, { d: toPath(part.pts.slice(i0, i1 + 1)), opacity: Math.min(1, 1.35 - q / 6).toFixed(2) });
+                }
+                var ny = 216;
+                addDot(part, lookup(part.ys, part.xs, ny), ny, Infinity);
+              }
+              line = part.lineB;
+            }
+            part.li = li;
+            addWalker(part);
+            parts.push(part);
+          });
+          lastWidth = vw;
+          lastHeight = vh;
+          update();
+        }
+
+        // How far along this chapter's path the walker is, in pixels of path length.
+        function walkedLength(p) {
+          var top = p.li.getBoundingClientRect().top;
+          if (p.kind === "down") {
+            var y = (p.lineA - top) / (1 - (p.lineB - p.lineA) / p.height);
+            return y < 0 ? -1 : lookup(p.ys, p.len, Math.min(y, p.stopAt));
+          }
+          var t = Math.max(0, Math.min(1, -top / p.pan));
+          p.strip.style.transform = "translate3d(" + (-t * p.shift).toFixed(2) + "px,0,0)";
+          if (top > 0) {
+            var inY = p.lineIn - top;
+            return inY < 0 ? -1 : lookup(p.ys.slice(0, p.iIn + 1), p.len.slice(0, p.iIn + 1), inY);
+          }
+          if (t < 1) return p.len[p.iIn] + t * (p.len[p.iOut] - p.len[p.iIn]);
+          return lookup(p.ys.slice(p.iOut), p.len.slice(p.iOut), p.lineOut - (top + p.pan));
+        }
+
+        var lastSpot = 0;
+        var facing = 1;
+
+        function update() {
+          queued = false;
+          if (!parts.length) return;
+          var found = -1;
+          var walked = parts.map(walkedLength);
+          for (var i = 0; i < parts.length; i++) if (walked[i] >= 0) found = i;
+          if (found < 0) { found = 0; }
+          parts.forEach(function (p, n) {
+            var s = Math.max(0, n < found ? p.total : n > found ? 0 : walked[n]);
+            p.walked.style.strokeDashoffset = p.total - s;
+            p.walked.style.visibility = s > 0 ? "visible" : "hidden";
+            p.dots.forEach(function (d) { d.el.setAttribute("class", s >= d.at - 1 ? "dot on" : "dot"); });
+            p.walker.style.display = n === found ? "" : "none";
+            if (n !== found) return;
+            var x = lookup(p.len, p.xs, s);
+            var y = lookup(p.len, p.ys, s);
+            var slope = lookup(p.len, p.xs, s + 4) - lookup(p.len, p.xs, s - 4);
+            var spot = n * 100000 + s;
+            var back = spot < lastSpot - 0.5;
+            if (Math.abs(spot - lastSpot) > 0.5 && Math.abs(slope) > 0.8) facing = (slope > 0) === !back ? 1 : -1;
+            lastSpot = spot;
+            var swing = Math.sin(s / 11) * 6;
+            var legs = "M0-14L" + swing.toFixed(1) + " 0M0-14L" + (-swing).toFixed(1) + " 0";
+            p.legs.setAttribute("d", legs);
+            p.walker.setAttribute("transform", "translate(" + x.toFixed(1) + " " + (y - 3).toFixed(1) + ") scale(" + (facing * 1.25) + " 1.25)");
+          });
+        }
+
+        function queue() {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+          }
+        }
+
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", function () {
+          if (document.documentElement.clientWidth !== lastWidth || window.innerHeight !== lastHeight) build();
+        });
+        if (wide.addEventListener) wide.addEventListener("change", build);
+        build();
+      })();
     })();
   </script>
 </body>
