@@ -15,10 +15,10 @@ and usually have music on (https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a
 
 NOW (updated Dec 2026)
 ----------------------
-uni   | Exams in February
-build | Improving TextStudio with Taha
-talk  | Customer interviews for our onboarding startup in TUM Venture Labs' Student Tech Track
-study | CompTIA Security+, target May 2027
+uni        | Third semester, exams in February
+building   | Improving TextStudio with Taha, customer interviews for our onboarding
+           | idea in TUM Venture Labs' Student Tech Track
+self study | CompTIA Security+, target May 2027
 
 THINGS I BUILT
 --------------
@@ -35,12 +35,15 @@ Riyadh, 2022 to 2024
 
 Heilbronn, 2025 to now
   Oct 2025  Started B.Sc. Information Engineering at TUM Campus Heilbronn.
-  2026      Student Tech Track, Batch 4, at TUM Venture Labs.
+  Oct 2026  Student Tech Track, Batch 4, at TUM Venture Labs.
   Nov 2026  aim KI-Hackathon Heilbronn. One of three winning teams, with TextStudio.
+  Nov 2026  SAP Student Day in Walldorf.
   Nov 2026  Volunteered at TEDxHeilbronn.
 
 Next
-  CompTIA Security+, target May 2027.
+  Feb 2027  Exams.
+  May 2027  CompTIA Security+ (target).
+  Looking for a working student job in cyber security.
 
 ---
 A small static page. No cookies, no trackers, no third-party scripts.
