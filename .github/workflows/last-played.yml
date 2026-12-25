@@ -1,0 +1,63 @@
+# Writes the last song played on Spotify to last-played.json on the "data" branch.
+# Needs three repository secrets: SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN.
+# The refresh token lasts 180 days. When this job starts failing, run spotify_login.py again.
+# The main branch is never touched.
+name: last played
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: last-played
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SKIP_EXPLICIT: "false"   # "true" leaves out songs that Spotify marks as explicit
+    steps:
+      - name: ask Spotify
+        env:
+          ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          REFRESH: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ID" ] || [ -z "$SECRET" ] || [ -z "$REFRESH" ]; then echo "::error::the Spotify secrets are not set yet"; exit 1; fi
+          accounts="${ACCOUNTS_URL:-https://accounts.spotify.com}"; api="${API_URL:-https://api.spotify.com}"
+          code=$(printf 'user = "%s:%s"\n' "$ID" "$SECRET" | curl -sS -K - -o token.json -w '%{http_code}' \
+            "$accounts/api/token" -d grant_type=refresh_token --data-urlencode "refresh_token=$REFRESH")
+          if [ "$code" != 200 ]; then
+            echo "::error::Spotify said $code ($(jq -r '.error // "no reason given"' token.json 2>/dev/null || true)). invalid_grant means: log in again with spotify_login.py"
+            exit 1
+          fi
+          token=$(jq -er .access_token token.json); echo "::add-mask::$token"
+          new=$(jq -r '.refresh_token // empty' token.json)
+          if [ -n "$new" ] && [ "$new" != "$REFRESH" ]; then
+            echo "::add-mask::$new"
+            echo "::warning::Spotify handed out a new refresh token. If the next run fails, log in again with spotify_login.py"
+          fi
+          rm token.json
+          printf 'header = "Authorization: Bearer %s"\n' "$token" | curl -fsS -K - "$api/v1/me/player/recently-played?limit=20" -o recent.json
+          mkdir -p out
+          jq --arg skip "$SKIP_EXPLICIT" '[.items[].track | select($skip != "true" or (.explicit | not))][0] // empty
+            | {name, artist: ([.artists[].name] | join(", ")), url: .external_urls.spotify,
+               cover: ([.album.images[] | select(.width >= 300)] | last // {}).url}' recent.json > out/last-played.json
+          rm recent.json
+          if [ ! -s out/last-played.json ]; then echo "nothing to show"; rm out/last-played.json; fi
+      - name: save it
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [ -f out/last-played.json ] || exit 0
+          cd out
+          remote="${REMOTE:-https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git}"
+          git init -q -b data
+          if git fetch -q --depth 1 "$remote" data 2>/dev/null && git show FETCH_HEAD:last-played.json | cmp -s - last-played.json; then
+            echo "same song as before"; exit 0
+          fi
+          git add last-played.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "last played"
+          git push -qf "$remote" data
