@@ -30,7 +30,15 @@ small,.small{font-size:15px;color:var(--soft);line-height:1.55}
 .links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .links>*{background:var(--bg);padding:6px 11px;color:var(--lime)}
 .links button{text-decoration:underline;text-underline-offset:.2em;margin-left:8px;color:var(--ink)}
+.links .dl{margin-left:8px;color:var(--ink)}
 .links time{margin-left:auto;color:var(--ink)}
+/* the cv line on "contact me": on hover or keyboard focus, always there on touch screens */
+.ask{position:relative;display:inline-block}
+.pop{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:8px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:5}
+.pop>span{display:block;white-space:nowrap;background:var(--lime);color:#0b0a0d;padding:8px 13px;font-size:16px;font-weight:600;line-height:1.3}
+.pop a{color:inherit}
+.ask:hover .pop,.ask:focus-within .pop{opacity:1;visibility:visible}
+@media(hover:none){.ask{display:inline}.pop{position:static;transform:none;display:block;padding:8px 0;opacity:1;visibility:visible}.pop>span{display:inline-block}}
 h1{font:400 clamp(52px,7.6vw,150px)/.92 Jq,serif;color:var(--bone);text-shadow:3px 0 var(--bg),-3px 0 var(--bg),0 3px var(--bg),0 -3px var(--bg),3px 3px var(--bg),-3px 3px var(--bg),3px -3px var(--bg),-3px -3px var(--bg),6px 6px var(--bg)}
 
 /* lyrics */
@@ -198,6 +206,7 @@ footer p{max-width:74ch;margin-top:8px}
 <header class="hero">
   <canvas id="chop" aria-hidden="true"></canvas>
   <nav class="links" aria-label="Links">
+    <span><a href="cv.pdf" target="_blank" rel="noopener">CV</a><a class="dl" href="cv.pdf" download="Waleed_Shahzad_CV.pdf" aria-label="download my CV as a PDF">download</a></span>
     <a href="https://github.com/spaklez" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/muhammad-waleed-shahzad-783446317" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://open.spotify.com/user/8du1zxndaxqv5csv7lf977a0n" target="_blank" rel="noopener">Spotify</a>
@@ -251,7 +260,7 @@ footer p{max-width:74ch;margin-top:8px}
       <li><div><div class="ph"><img src="hackathon.jpg" alt="Everyone from the hackathon waving on two floors of the aim building"></div><p class="credit"></p></div><div class="txt"><span class="when">nov 2026</span><h3>KI-Hackathon at aim</h3><p>one day to build something for a real problem, with an exam right in the middle of it. we were one of three winning teams, with <a href="#built">TextStudio</a>.</p></div></li>
       <li><div><div class="ph"><img src="sap.jpg" alt="Thumbs up in front of a screen that says welcome to the SAP Student Day"></div><p class="credit"></p></div><div class="txt"><span class="when">nov 2026</span><h3>SAP Student Day</h3><p>a day at SAP in Walldorf.</p></div></li>
       <li><div><div class="ph"><img src="tedx.jpg" alt="A speaker on the red lit TEDxHeilbronn stage, seen from the audience"></div><p class="credit"></p></div><div class="txt"><span class="when">nov 2026</span><h3>TEDxHeilbronn</h3><p>volunteered and helped run the event.</p></div></li>
-      <li><div><div class="ph"><img src="comet.png" alt="A comet and a rainbow over the sea, from Melencolia I"></div><p class="credit"></p></div><div class="txt"><span class="when">2027</span><h3>up next</h3><dl><div><dt>feb</dt><dd>exams</dd></div><div><dt>may</dt><dd>CompTIA Security+</dd></div><div><dt>summer</dt><dd>fourth semester, with embedded systems and robotics</dd></div><div><dt>on the way</dt><dd>hopefully a working student job. <a href="#" id="contact">contact me</a> :)</dd></div></dl></div></li>
+      <li><div><div class="ph"><img src="comet.png" alt="A comet and a rainbow over the sea, from Melencolia I"></div><p class="credit"></p></div><div class="txt"><span class="when">2027</span><h3>up next</h3><dl><div><dt>feb</dt><dd>exams</dd></div><div><dt>may</dt><dd>CompTIA Security+</dd></div><div><dt>summer</dt><dd>fourth semester, with embedded systems and robotics</dd></div><div><dt>on the way</dt><dd>hopefully a working student job. <span class="ask"><a href="#" id="contact" aria-describedby="askcv">contact me</a> :)<span class="pop"><span id="askcv">interested? here's <a href="cv.pdf" target="_blank" rel="noopener">my cv</a></span></span></span></dd></div></dl></div></li>
   </ol></div>
   </div>
 </section>
